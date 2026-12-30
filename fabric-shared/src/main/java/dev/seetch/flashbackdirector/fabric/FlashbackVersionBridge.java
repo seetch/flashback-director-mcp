@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Version-specific seam isolating internal Flashback 0.43.x editor calls per Minecraft version (26.2 / 26.3).
+ * Version-specific seam isolating internal Flashback editor calls per Minecraft version (26.2 / 26.3 / 26.4).
  * All methods are invoked on the Minecraft client thread via ClientThreadExecutor.
  */
 public interface FlashbackVersionBridge {

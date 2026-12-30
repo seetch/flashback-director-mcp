@@ -12,7 +12,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
-const SERVER_VERSION = '0.2.0';
+const SERVER_VERSION = '0.3.0';
 const PROTOCOL_VERSIONS = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'];
 const LATEST_PROTOCOL_VERSION = PROTOCOL_VERSIONS.at(-1);
 const BRIDGE_FILE = process.env.FLASHBACK_DIRECTOR_BRIDGE_FILE
@@ -20,7 +20,7 @@ const BRIDGE_FILE = process.env.FLASHBACK_DIRECTOR_BRIDGE_FILE
 const REQUEST_TIMEOUT_MS = 20 * 60 * 1000;
 
 const INSTRUCTIONS = [
-  'Controls Flashback replay editing inside a local Minecraft 26.2/26.3 client through Flashback Director MCP.',
+  'Controls Flashback replay editing inside a local Minecraft 26.2/26.3/26.4 client through Flashback Director MCP.',
   'Time is measured in ticks (20 ticks = 1 second). Positions are block coordinates (camera eye height is y + 1.62).',
   'Recommended YouTuber B-roll workflow:',
   '1. Call director_status and open a replay with director_list_replays / director_open_replay.',

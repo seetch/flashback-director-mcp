@@ -2,11 +2,11 @@
 
 # Flashback Director MCP
 
-Локальный Fabric-аддон и автономный MCP-сервер без зависимостей для **Minecraft 26.2 / 26.3** и **Flashback**.
+Локальный Fabric-аддон и автономный MCP-сервер без зависимостей для **Minecraft 26.2 / 26.3 / 26.4** и **Flashback**.
 Позволяет ИИ-клиенту находить сильные моменты в реплее, проверять коллизии камеры с блоками, собирать редактируемые кейфреймы, проверять ракурсы скриншотами и экспортировать видео.
 
-[![Release](https://img.shields.io/badge/release-v0.2.0-2ea44f)](https://github.com/seetch/flashback-director-mcp/releases/tag/v0.2.0)
-[![Minecraft](https://img.shields.io/badge/minecraft-26.2%20%7C%2026.3-555555)](https://github.com/seetch/flashback-director-mcp/releases/latest)
+[![Release](https://img.shields.io/badge/release-v0.3.0-2ea44f)](https://github.com/seetch/flashback-director-mcp/releases/tag/v0.3.0)
+[![Minecraft](https://img.shields.io/badge/minecraft-26.2%20%7C%2026.3%20%7C%2026.4-555555)](https://github.com/seetch/flashback-director-mcp/releases/latest)
 [![Java](https://img.shields.io/badge/java-25%2B-b07219)](https://adoptium.net/)
 [![Node.js](https://img.shields.io/badge/node.js-18%2B-339933)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-b91c1c)](LICENSE)
@@ -62,11 +62,11 @@
 
 | Компонент | Требование |
 | --- | --- |
-| Minecraft | `26.2` или `26.3` (Fabric) |
+| Minecraft | `26.2`, `26.3` или `26.4` (Fabric) |
 | Java | `25+` |
-| Fabric Loader | `0.19.3+` (26.2) / `0.19.5+` (26.3) |
+| Fabric Loader | `0.19.3+` (26.2) / `0.19.5+` (26.3) / `0.20.0+` (26.4) |
 | Fabric API | Под вашу версию Minecraft |
-| Flashback | `0.43.3+` (26.2) / `0.43.4+` (26.3) |
+| Flashback | `0.43.3+` (26.2) / `0.43.4+` (26.3) / `0.50.0+` (26.4) |
 | Node.js | `18+` (для `stdio`-моста без зависимостей) |
 
 ---
@@ -77,7 +77,7 @@
 
 Скачайте файлы под вашу версию Minecraft со страницы [Releases](https://github.com/seetch/flashback-director-mcp/releases/latest):
 
-- Положите `flashback-director-mcp-0.2.0+mc26.2.jar` (или `+mc26.3.jar`) в папку `mods` вашего профиля вместе с **Fabric API** и **Flashback**.
+- Положите `flashback-director-mcp-0.3.0+mc26.2.jar` (`+mc26.3.jar` или `+mc26.4.jar`) в папку `mods` вашего профиля вместе с **Fabric API** и **Flashback**.
 - Сохраните `flashback-director-mcp.mjs` в постоянную папку (`npm install` не требуется).
 
 ### 2. Подключите к ИИ-клиенту
@@ -107,12 +107,14 @@ node "C:\путь\к\flashback-director-mcp.mjs" --print-config antigravity
 1. Положите локальную копию JAR Flashback в папку `libs/` (игнорируется Git):
    - `libs/Flashback-0.43.6-for-MC26.2.jar` для Minecraft `26.2`
    - `libs/Flashback-for-MC26.3.jar` для Minecraft `26.3`
+   - `libs/Flashback-0.50.1-for-MC26.4.jar` для Minecraft `26.4`
 2. Запустите Gradle на JDK 25:
    ```powershell
    .\gradlew.bat :mc-26.2:build
    .\gradlew.bat :mc-26.3:build
+   .\gradlew.bat :mc-26.4:build
    ```
-3. Готовые `.jar` появятся в `mc-26.2/build/libs/` и `mc-26.3/build/libs/`.
+3. Готовые `.jar` появятся в `mc-26.2/build/libs/`, `mc-26.3/build/libs/` и `mc-26.4/build/libs/`.
 
 ---
 
@@ -132,6 +134,7 @@ core/             Чистая Java 25: HTTP-мост, авторизация, J
 fabric-shared/    Общий слой Fabric: клиентский поток, проверка коллизий Level.clip, Blaze3D-скриншоты
 mc-26.2/          Адаптер Minecraft 26.2 + Flashback и Mixin-аксессоры
 mc-26.3/          Адаптер Minecraft 26.3 (SDL/Vulkan) + Flashback и Mixin-аксессоры
+mc-26.4/          Адаптер Minecraft 26.4 (SDL/Vulkan) + Flashback 0.50.x и Mixin-аксессоры
 mcp-server/       Автономный Node.js stdio MCP-сервер без зависимостей
 skills/           Режиссёрский скилл для ИИ-клиентов
 ```

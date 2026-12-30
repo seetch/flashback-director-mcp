@@ -2,11 +2,11 @@
 
 # Flashback Director MCP
 
-Local Fabric addon and zero-dependency MCP server for **Minecraft 26.2 / 26.3** and **Flashback**.
+Local Fabric addon and zero-dependency MCP server for **Minecraft 26.2 / 26.3 / 26.4** and **Flashback**.
 Control replays, scan highlights, validate camera collisions, build editable keyframes, inspect frames, and export video directly from your AI client.
 
-[![Release](https://img.shields.io/badge/release-v0.2.0-2ea44f)](https://github.com/seetch/flashback-director-mcp/releases/tag/v0.2.0)
-[![Minecraft](https://img.shields.io/badge/minecraft-26.2%20%7C%2026.3-555555)](https://github.com/seetch/flashback-director-mcp/releases/latest)
+[![Release](https://img.shields.io/badge/release-v0.3.0-2ea44f)](https://github.com/seetch/flashback-director-mcp/releases/tag/v0.3.0)
+[![Minecraft](https://img.shields.io/badge/minecraft-26.2%20%7C%2026.3%20%7C%2026.4-555555)](https://github.com/seetch/flashback-director-mcp/releases/latest)
 [![Java](https://img.shields.io/badge/java-25%2B-b07219)](https://adoptium.net/)
 [![Node.js](https://img.shields.io/badge/node.js-18%2B-339933)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-b91c1c)](LICENSE)
@@ -62,11 +62,11 @@ Control replays, scan highlights, validate camera collisions, build editable key
 
 | Component | Requirement |
 | --- | --- |
-| Minecraft | `26.2` or `26.3` (Fabric) |
+| Minecraft | `26.2`, `26.3`, or `26.4` (Fabric) |
 | Java | `25+` |
-| Fabric Loader | `0.19.3+` (26.2) / `0.19.5+` (26.3) |
+| Fabric Loader | `0.19.3+` (26.2) / `0.19.5+` (26.3) / `0.20.0+` (26.4) |
 | Fabric API | Matching Minecraft version |
-| Flashback | `0.43.3+` (26.2) / `0.43.4+` (26.3) |
+| Flashback | `0.43.3+` (26.2) / `0.43.4+` (26.3) / `0.50.0+` (26.4) |
 | Node.js | `18+` (for the zero-dependency `stdio` bridge) |
 
 ---
@@ -77,7 +77,7 @@ Control replays, scan highlights, validate camera collisions, build editable key
 
 Download the files for your Minecraft version from [Releases](https://github.com/seetch/flashback-director-mcp/releases/latest):
 
-- Put `flashback-director-mcp-0.2.0+mc26.2.jar` (or `+mc26.3.jar`) into your Minecraft profile's `mods` folder alongside **Fabric API** and **Flashback**.
+- Put `flashback-director-mcp-0.3.0+mc26.2.jar` (`+mc26.3.jar` or `+mc26.4.jar`) into your Minecraft profile's `mods` folder alongside **Fabric API** and **Flashback**.
 - Save `flashback-director-mcp.mjs` in a permanent local folder (no `npm install` needed).
 
 ### 2. Connect your AI client
@@ -107,12 +107,14 @@ Flashback is proprietary and is **not** distributed in this repository.
 1. Place your local Flashback JAR in `libs/` (ignored by Git):
    - `libs/Flashback-0.43.6-for-MC26.2.jar` for Minecraft `26.2`
    - `libs/Flashback-for-MC26.3.jar` for Minecraft `26.3`
+   - `libs/Flashback-0.50.1-for-MC26.4.jar` for Minecraft `26.4`
 2. Run Gradle with JDK 25:
    ```powershell
    .\gradlew.bat :mc-26.2:build
    .\gradlew.bat :mc-26.3:build
+   .\gradlew.bat :mc-26.4:build
    ```
-3. Compiled JARs appear in `mc-26.2/build/libs/` and `mc-26.3/build/libs/`.
+3. Compiled JARs appear in `mc-26.2/build/libs/`, `mc-26.3/build/libs/`, and `mc-26.4/build/libs/`.
 
 ---
 
@@ -132,6 +134,7 @@ core/             Pure Java 25 HTTP bridge, auth, JSON parser, 23-tool dispatche
 fabric-shared/    Shared Fabric layer: client-thread executor, Level.clip collision checker, Blaze3D screenshots
 mc-26.2/          Minecraft 26.2 + Flashback adapter and Mixin accessors
 mc-26.3/          Minecraft 26.3 (SDL/Vulkan) + Flashback adapter and Mixin accessors
+mc-26.4/          Minecraft 26.4 (SDL/Vulkan) + Flashback 0.50.x adapter and Mixin accessors
 mcp-server/       Standalone zero-dependency Node.js stdio MCP server
 skills/           Director cinematography workflow skill for AI clients
 ```

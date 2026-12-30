@@ -18,3 +18,9 @@ include 'mc-26.2'
 if (file('libs/Flashback-for-MC26.3.jar').exists() || providers.gradleProperty('enableMc263').isPresent()) {
     include 'mc-26.3'
 }
+
+// Include mc-26.4 automatically when its Flashback JAR is present or -PenableMc264=true is passed.
+def mc264FlashbackJar = providers.gradleProperty('mc264_flashback_jar').orElse('Flashback-0.50.1-for-MC26.4.jar').get()
+if (file("libs/${mc264FlashbackJar}").exists() || providers.gradleProperty('enableMc264').isPresent()) {
+    include 'mc-26.4'
+}
